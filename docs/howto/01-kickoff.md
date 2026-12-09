@@ -3,10 +3,10 @@ title: How to use kickoff
 summary: "The project system plugin: what each command, skill, hook and agent does, the normal flow (brief, audit, kickoff, daily work, wrap-up), profiles, plugin switches, tracking tiers and upgrades."
 keywords: [kickoff, bootstrap, audit, wrapup, reindex, status, profiles, hooks, upgrade, card, siblings, program hubs, trust, idea2spec]
 status: draft
-updated: 2026-12-08
+updated: 2026-12-09
 ---
 
-# kickoff (version 1.5.0)
+# kickoff (version 1.6.0)
 
 Keeps a project readable for Claude at low token cost: every document has frontmatter (title, summary, keywords, status, updated), each folder has a generated `INDEX.md`, files have size budgets, and `PROJECT_STATUS.md` is the one-page dashboard. A new thread reads the index and status first and opens deeper files only when needed. Repository: https://github.com/Byterive/kickoff (its `GUIDE.md` is the longer guide).
 
@@ -22,15 +22,15 @@ Install: `/plugin install kickoff@byterive-kit`. Python 3 (standard library only
 | `/kickoff:wrapup` | saves knowledge, appends decisions, writes `NEXT.md` (marked `saved: wrapup`), reindexes, runs the verify commands, lists changed files; with status sections on, also re-runs the "How to run" and "Setup" commands in `PROJECT_STATUS.md` that the thread touched or that are marked GUESSED; then refreshes the project card (a missing or refused card is reported and never stops the wrap-up) | end of a thread |
 | `/kickoff:doctor [--repair] [--dry-run]` | OK/WARN/FAIL/INFO health check: status freshness, `CLAUDE.md` size, budgets, plugin set, stale plugin installs, risky permissions, absolute local paths in tracked files, a profile changed in the kit since the project was set up, missing companion plugins, `profile_lib.py` missing from `tools/`, and whether the contribution line is allowed for this project; card checks (schema, privacy rules, git-ignored, not stale) and hub path checks; it no longer stops when git is missing; `--repair` prunes stale install records | before work, after changes |
 | `/kickoff:upgrade` | lists what it will change in an older project and acts after your yes; `--refresh-tools` replaces old tool copies after saving them to `.kickoff/backup/<date>/` | after updating the plugin |
-| `/kickoff:plugins list\|on\|off\|find\|preset\|choose\|undo` | per-project plugin and skill switches | any time |
+| `/kickoff:plugins list\|on\|off\|find\|preset\|choose\|undo` | per-project plugin and skill switches; `undo` restores the backup of the last write only | any time |
 | `/kickoff:audit` | read-only inventory of an existing project into `_audit/` | before kickoff on a folder that has files |
-| `/kickoff:reindex` | rebuilds `INDEX.md` files and checks budgets | before commit |
+| `/kickoff:reindex` | rebuilds `INDEX.md` files and checks budgets; a subfolder with its own `.git` is left alone and named | before commit |
 | `/kickoff:profiles` | lists profiles, families, aliases and the profiles you saved in `~/.claude/kickoff/profiles/` | choosing a profile |
 | `/kickoff:new-profile` | drafts a profile from a finished project | after a project that could be reused |
-| `/kickoff:undo` | removes what bootstrap created while it is unchanged (uses `.kickoff/before.json` and `manifest.json`); it refuses the whole run, and removes nothing, if the manifest holds an absolute path, a `..` path or a path through a symlink or junction, or a path inside `.git`. It also removes `.git/hooks/pre-commit` when it is identical to the hook setup installs (any other or edited hook is kept) and does not read or remove secret files (`.env`, `.env.*`, `*.pem`, `*.key`, `secrets/`) | a setup went wrong |
+| `/kickoff:undo` | removes what bootstrap created while it is unchanged (uses `.kickoff/before.json` and `manifest.json`); it refuses the whole run, and removes nothing, if `before.json` or `manifest.json` is a link, or if the manifest holds an absolute path, a `..` path or a path through a symlink or junction, or a path inside `.git`. It also removes `.git/hooks/pre-commit` when it is identical to the hook setup installs (any other or edited hook is kept) and does not read or remove secret files (`.env`, `.env.*`, `*.pem`, `*.key`, `secrets/`) | a setup went wrong |
 | `/kickoff:trust` | shows the source and hash of a project's own `tools/build_index.py`; records the hash only after your yes (`--revoke` removes it) | before letting a project's own script run in the Stop hook |
 | `/kickoff:card` | writes `.kickoff/card.json` (state, phase, next steps, blockers, open questions) for tools that look across projects; no flag previews, `--apply` writes; refuses a card whose text matches its path, secret or e-mail patterns (they do not catch every one) | any time (wrap-up and checkpoint run it for you) |
-| `/kickoff:siblings` | shows the cards of the projects listed in `.kickoff/siblings.json` (at most 50): state, phase, first next step, blocker and question counts, stale or fresh; read only, does not print the listed projects' folder paths | to see several projects at once |
+| `/kickoff:siblings` | shows the cards of the projects listed in `.kickoff/siblings.json` (at most 50): state, phase, first next step, blocker and question counts, stale or fresh; read only, does not print the listed projects' folder paths, but a path written inside a card's text can appear | to see several projects at once |
 | `/kickoff:idea2spec [status\|profile]` | checks that the separate idea2spec plugin is installed (if your kickoff config names its marketplace, shows the install command and runs it only after your yes); starts its idea-to-spec run when you ask; uses a READY spec (GO, GO (unaudited) or an explicit override) as the first draft of the kickoff brief; CLARIFY, KILL, PARK or a Gate B KILL stops there unless the spec is an override | before `/kickoff:kickoff` on a new idea |
 
 ## Profiles and plugin sets
@@ -53,7 +53,7 @@ Some profiles list companion plugins: unity lists `unity` (Unity's own skills, t
 ## Program hubs, cards and siblings (optional)
 A program hub is a shared folder for the goals, decisions and messages of several projects. A member project lists its hubs in `.kickoff/programs.json` (`{"hubs": [{"path", "member"}]}`). With it, `/kickoff:resume` shows a "Program inbox" (open requests and decisions addressed to this project, read only), and `/kickoff:wrapup` asks first, then writes each answer or new item as a new file in `<hub>/messages/`; it never edits the hub's `program.json`, `DECISIONS.md` or `REQUIREMENTS.md`, or another member's files. Under profile `custom`, `programs.py hub-init` adds a hub's missing files and never creates or overwrites `program.json`. The contract is `kit/PROGRAMS_CONTRACT.md`. A project without `.kickoff/programs.json` sees no change.
 
-The card (`.kickoff/card.json`, git-ignored) is a short summary of one project; its format is `kit/CARD_SCHEMA.md` (schema 1). `/kickoff:siblings` reads the cards of the projects you list.
+The card (`.kickoff/card.json`, git-ignored) is a short summary of one project; its format is `kit/CARD_SCHEMA.md` (schema 1, the default). Schema 2 is opt-in: it adds `since`, `owner_actions` (shown as **Waiting on you:** in `NEXT.md`), `deadlines` and six wider path and secret patterns (`kit/CARD_SCHEMA_2.md`). To use it, write `2` into `.kickoff/card_schema` or run `card.py --schema 2`; the generator reads `git log` (read only) for `since`. `/kickoff:doctor` and `/kickoff:siblings` read both schemas. Existing projects need `/kickoff:upgrade` for the new wrap-up wording. `/kickoff:siblings` reads the cards of the projects you list.
 
 ## Plugin and skill switches by hand
 `python tools/proj_toggle.py list|on|off <names>|find <term>|preset <profile> --tier <t>|pick|localize|undo` (add `--dry-run` to preview). A turned-off plugin is removed; a turned-off skill is blocked but still listed. Changes apply in a new session (terminal: `/reload-plugins`). `localize` moves older choices out of the shared `settings.json`. Not available in Cowork projects.
