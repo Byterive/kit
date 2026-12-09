@@ -1,12 +1,12 @@
 ---
 title: How to use cachepulse
-summary: "The prompt-cache meter plugin (version 0.1.53): what it shows, the commands, where the TTL comes from, what it keeps private, and its limits."
+summary: "The prompt-cache meter plugin (version 0.1.57): what it shows, the commands, where the TTL comes from, what it keeps private, and its limits."
 keywords: [cachepulse, prompt cache, ttl, cache miss, claude code, meter]
 status: draft
-updated: 2026-11-14
+updated: 2026-12-09
 ---
 
-# cachepulse (version 0.1.53, early)
+# cachepulse (version 0.1.57, early)
 
 Shows whether Claude Code reused its prompt cache for your last request, how long the cache may last, and, after a miss, the most likely cause with the evidence behind it. Repo: https://github.com/Byterive/cachepulse (MIT).
 
@@ -20,13 +20,17 @@ Claude Code with the early-access plugin API. Install: `/plugin marketplace add 
 - **A side panel:** where the TTL comes from, plan usage, recent requests, the latest miss with its cause, and a trend of read share against context size. Subagent requests count in the panel totals; the band follows the main conversation only.
 - **An expiry toast:** one minute before a 5m cache may expire (and ten minutes before for a 1h cache). It says "may", never "will".
 - **A model-switch warning:** switching model rewrites the cache. When Claude Code says the cache was warm, you get a warning at the switch.
+- **Cache health grade:** Healthy, Drifting or Poor from the read share of your last 10 main-conversation requests, with a Cliff flag when one request drops 50 points or more. Inferred from CachePulse's own samples, and it says so. The band shows a word only when it is not Healthy.
+- **What a miss costs:** the tokens re-cached and the next message's context size; dollars only with the Cost estimate switch on. List-price estimates, labelled with the TTL basis and price date. After a compaction the extra cost is shown as an upper bound.
+- **Plugins and MCP servers section in the panel:** skills per plugin and MCP tools per server with estimated tokens, marked "seen" only where a hook saw the tool or skill used; the rest is not itemised. It reads names and estimated token counts only, kept in memory. A full plan usage window no longer means credits.
+- **Damaged store file:** if Claude Code's plugin store file cannot be read, the meter keeps working with defaults and says so once.
 
 ## Commands
 | command | does |
 |---|---|
-| `/cachepulse` | the text summary |
+| `/cachepulse` | opens or closes the details panel where there is one, otherwise the text summary |
 | `/cachepulse why` | the likely cause of the last miss or partial hit, with its evidence |
-| `/cachepulse theme` | the colour theme |
+| `/cachepulse theme [name]` | lists the colour themes, or switches to one (saved for next time) |
 | `/cachepulse config` | the full TTL source list with the winner marked, plus the subagent TTL |
 
 ## How a request is read
@@ -43,9 +47,9 @@ It shows one TTL and its source, taking the first that has a value: your pick in
 
 ## Rules it keeps
 - Every figure is labelled observed, configured, inferred, estimate or unknown. Inferred values are guesses.
-- It uses token counts and timestamps from Claude Code's events, kept in memory (200 requests at most). It also reads the TTL settings and variables above, the subagent TTL variable and setting, and the session usage Claude Code reports. Claude Code's plugin store keeps a few small values between sessions: theme, TTL pick, on or off choices, last model name, last reported TTL and account kind. Details are in the plugin's `PRIVACY.md`.
+- It uses token counts and timestamps from Claude Code's events, kept in memory (200 requests at most). It also reads the TTL settings and variables above, the subagent TTL variable and setting, the session usage Claude Code reports, the context breakdown (names and estimated token counts of skills and MCP tools) and the names of the tools and skills the model calls (names only, in memory). Claude Code's plugin store keeps a few small values between sessions: theme, TTL pick, on or off choices, last model name, last reported TTL and account kind. Details are in the plugin's `PRIVACY.md`.
 - It does not change Claude Code's settings, files or variables.
 
 ## Limits
-- The cost line is a list-price estimate, not your bill. Prices come from a table in the plugin dated 2026-11-10; check Anthropic's published prices for current figures. Models without a price in the table are left out.
+- The cost line is a list-price estimate, not your bill. Prices come from a table in the plugin dated 2026-11-10. Only the Sonnet 5.5 row has been checked against Anthropic's pricing page; every other model's dollar figure is labelled "price unverified". Check Anthropic's published prices for current figures. Models without a price in the table are left out.
 - It works only with what the early-access API provides. It does not claim to work with every Claude Code version or model.

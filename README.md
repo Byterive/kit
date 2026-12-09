@@ -52,7 +52,7 @@ To add or change a skill, command, agent, hook or plugin in a kit like this one,
 - Some kickoff profiles suggest optional third-party companion plugins (for example Unity's own skills or frontend-design). They are not part of kickoff, we do not endorse them, and nothing installs without your yes.
 - guidebook is early (version 0.3.0).
 - idea2spec is early (version 0.2.0). Its research agents search and fetch public web pages.
-- cachepulse is early (version 0.1.56) and uses Claude Code's early-access plugin API, which can change between releases.
+- cachepulse is early (version 0.1.57) and uses Claude Code's early-access plugin API, which can change between releases.
 
 ## Check the kit
 
