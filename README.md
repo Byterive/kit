@@ -51,7 +51,7 @@ To add or change a skill, command, agent, hook or plugin in a kit like this one,
 - unity-game-kit targets Windows, Unity 6 and Android.
 - Some kickoff profiles suggest optional third-party companion plugins (for example Unity's own skills or frontend-design). They are not part of kickoff, we do not endorse them, and nothing installs without your yes.
 - guidebook is early (version 0.3.0).
-- idea2spec is early (version 0.1.3). Its research agents search and fetch public web pages.
+- idea2spec is early (version 0.2.0). Its research agents search and fetch public web pages.
 - cachepulse is early (version 0.1.56) and uses Claude Code's early-access plugin API, which can change between releases.
 
 ## Check the kit

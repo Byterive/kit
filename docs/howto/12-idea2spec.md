@@ -1,12 +1,12 @@
 ---
 title: How to use idea2spec
-summary: "The idea validation plugin (version 0.1.1): what a run does, the commands, the files it writes, and what it does not do."
+summary: "The idea validation plugin (version 0.2.0): what a run does, the commands, the files it writes, and what it does not do."
 keywords: [idea2spec, idea validation, spec, interview, research, kill gate]
 status: draft
-updated: 2026-11-14
+updated: 2026-12-09
 ---
 
-# idea2spec (version 0.1.1, early)
+# idea2spec (version 0.2.0, early)
 
 Helps you find out whether an idea is worth building before you build it. It asks a few questions, researches the nearest alternatives and how they earn, argues against your idea, scores it, and gives a verdict: GO, CLARIFY or KILL. It writes a spec only on GO. Folder and repo: `<plugins folder>\idea2spec\`, https://github.com/Byterive/idea2spec (MIT).
 
@@ -19,7 +19,7 @@ Start with `/idea2spec:run` and describe your idea.
 |---|---|
 | `/idea2spec:run` | the full workflow, one gate at a time |
 | `/idea2spec:interview` | only the questions |
-| `/idea2spec:research` | only the web research and the evidence ledger (each fact is labelled READ, RECALLED or UNVERIFIED) |
+| `/idea2spec:research` | only the web research and the evidence ledger (each fact is labelled READ, RECALLED or UNVERIFIED; price, customer and payment claims are also labelled OFFER, VENDOR CLAIM, OBSERVED PURCHASE or TARGET COMMITMENT) |
 | `/idea2spec:score` | red team, scorecard and verdict; `--after-test` re-scores with real test results (PROCEED, ITERATE or KILL) |
 | `/idea2spec:improve` | after a KILL or CLARIFY: testable ways to improve the idea, each tied to evidence, plus a "stay killed" option |
 | `/idea2spec:spec` | writes the spec (needs a GO or your recorded override) |
@@ -32,11 +32,13 @@ Files in `idea2spec/<NNN-slug>/`, in the folder where you ran it: `interview.md`
 ## Rules it keeps
 - The first question is about privacy: search with generalized terms only (the default), with your exact wording, or not at all.
 - Only READ facts can lift a score.
+- A rival's price page proves only that an offer exists. Demand needs an independent, dated sign that someone paid, or a commitment from your target audience.
+- Missing evidence alone never gives KILL: with no web search the best verdict is CLARIFY. KILL needs adverse evidence, a hard blocker or an unanswered red-team flaw.
 - GO means the cheapest test is worth running, not that the idea will succeed.
 - It runs no code (the plugin is Markdown only: skills and agent definitions, no scripts, no hooks), publishes nothing and asks for no passwords or keys.
 
 ## Known limits
-Quotes are page-fetch extracts, not word for word. The 10-of-14 GO threshold is a starting guess. In claude.ai chat and Cowork it runs in lite mode, where one conversation does every step and a GO shows as "GO (unaudited)".
+Tested so far: only the KILL path (runs with the plugin loaded). `spec`, `review` and `export` have never run end to end. Quotes are page-fetch extracts, not word for word. The 10-of-14 GO threshold is a starting guess. In claude.ai chat and Cowork it runs in lite mode, where one conversation does every step and a GO shows as "GO (unaudited)".
 
 ## More
 The plugin's own `README.md` and `PRIVACY.md`.
