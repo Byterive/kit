@@ -8,7 +8,7 @@ updated: 2026-12-09
 
 # idea2spec (version 0.2.0, early)
 
-Helps you find out whether an idea is worth building before you build it. It asks a few questions, researches the nearest alternatives and how they earn, argues against your idea, scores it, and gives a verdict: GO, CLARIFY or KILL. It writes a spec only on GO. Folder and repo: `<plugins folder>\idea2spec\`, https://github.com/Byterive/idea2spec (MIT).
+Helps you find out whether an idea is worth building before you build it. It asks a few questions, researches the nearest alternatives and how they earn, argues against your idea, scores it, and gives a verdict: GO, CLARIFY or KILL. It writes a spec only on GO or your recorded override. Folder and repo: `<plugins folder>\idea2spec\`, https://github.com/Byterive/idea2spec (MIT).
 
 ## Install and needs
 Claude Code. Install: `/plugin marketplace add Byterive/kit`, then `/plugin install idea2spec@byterive-kit`. The research and red-team agents search and fetch pages from the public web.
@@ -32,13 +32,13 @@ Files in `idea2spec/<NNN-slug>/`, in the folder where you ran it: `interview.md`
 ## Rules it keeps
 - The first question is about privacy: search with generalized terms only (the default), with your exact wording, or not at all.
 - Only READ facts can lift a score.
-- A rival's price page proves only that an offer exists. Demand needs an independent, dated sign that someone paid, or a commitment from your target audience.
+- A rival's price page proves only that an offer exists, not demand. Stronger demand evidence is an independent, dated sign that someone paid, or a commitment from your target audience.
 - Missing evidence alone never gives KILL: with no web search the best verdict is CLARIFY. KILL needs adverse evidence, a hard blocker or an unanswered red-team flaw.
 - GO means the cheapest test is worth running, not that the idea will succeed.
 - It runs no code (the plugin is Markdown only: skills and agent definitions, no scripts, no hooks), publishes nothing and asks for no passwords or keys.
 
 ## Known limits
-Tested so far: only the KILL path (runs with the plugin loaded). `spec`, `review` and `export` have never run end to end. Quotes are page-fetch extracts, not word for word. The 10-of-14 GO threshold is a starting guess. In claude.ai chat and Cowork it runs in lite mode, where one conversation does every step and a GO shows as "GO (unaudited)".
+Run so far: only the KILL path, with the plugin loaded. `spec`, `review` and `export` have never run end to end. Quotes are page-fetch extracts, not word for word. The 10-of-14 GO threshold is a starting guess. In claude.ai chat and Cowork it runs in lite mode, where one conversation does every step and a GO shows as "GO (unaudited)".
 
 ## More
 The plugin's own `README.md` and `PRIVACY.md`.
