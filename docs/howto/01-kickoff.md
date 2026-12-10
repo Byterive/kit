@@ -2,11 +2,11 @@
 title: How to use kickoff
 summary: "The project system plugin: what each command, skill, hook and agent does, the normal flow (brief, audit, kickoff, daily work, wrap-up), profiles, plugin switches, tracking tiers and upgrades."
 keywords: [kickoff, bootstrap, audit, wrapup, reindex, status, profiles, hooks, upgrade, card, siblings, program hubs, trust, idea2spec]
-status: draft
-updated: 2026-12-09
+status: confirmed
+updated: 2026-12-10
 ---
 
-# kickoff (version 1.6.0)
+# kickoff (version 1.6.1)
 
 Keeps a project readable for Claude at low token cost: every document has frontmatter (title, summary, keywords, status, updated), each folder has a generated `INDEX.md`, files have size budgets, and `PROJECT_STATUS.md` is the one-page dashboard. A new thread reads the index and status first and opens deeper files only when needed. Repository: https://github.com/Byterive/kickoff (its `GUIDE.md` is the longer guide).
 
@@ -32,6 +32,123 @@ Install: `/plugin install kickoff@byterive-kit`. Python 3 (standard library only
 | `/kickoff:card` | writes `.kickoff/card.json` (state, phase, next steps, blockers, open questions) for tools that look across projects; no flag previews, `--apply` writes; refuses a card whose text matches its path, secret or e-mail patterns (they do not catch every one) | any time (wrap-up and checkpoint run it for you) |
 | `/kickoff:siblings` | shows the cards of the projects listed in `.kickoff/siblings.json` (at most 50): state, phase, first next step, blocker and question counts, stale or fresh; read only, does not print the listed projects' folder paths, but a path written inside a card's text can appear | to see several projects at once |
 | `/kickoff:idea2spec [status\|profile]` | checks that the separate idea2spec plugin is installed (if your kickoff config names its marketplace, shows the install command and runs it only after your yes); starts its idea-to-spec run when you ask; uses a READY spec (GO, GO (unaudited) or an explicit override) as the first draft of the kickoff brief; CLARIFY, KILL, PARK or a Gate B KILL stops there unless the spec is an override | before `/kickoff:kickoff` on a new idea |
+
+## Command details
+
+
+One block per command, in the order of the table. "Asks" means Claude waits for your answer.
+
+### `/kickoff:kickoff`
+- **When:** to start a project. A folder with files but no `_audit/` gets the audit first; a folder that already has `PROJECT_STATUS.md` is pointed to `/kickoff:resume`.
+- **Arguments:** `<profile|custom>` (with none, you get a numbered list); `--dry-run` lists every file and plugin change and writes nothing; `--plan-only` drafts `PROJECT_BRIEF.md` and the open decisions, then stops.
+- **Writes and asks:** folders, `tools/`, `CLAUDE.md`, `PROJECT_STATUS.md`, `DECISIONS.md`, `NEXT.md`, `REQUIREMENTS.md`, `.gitignore`, `.gitattributes` and `.kickoff/`; deny rules merged into `.claude/settings.json`; plugin choices in `.claude/settings.local.json`; in a git repository, a pre-commit hook that runs the project's `tools/build_index.py` and `tools/check_budgets.py`. The main files are shown before they are written. It asks about uncommitted changes, the brief, the plugin set, a guide, tracking fields, the Claude contribution line, the VS Code extensions file and each companion plugin install. A custom profile you name is also saved in `~/.claude/kickoff/profiles/`.
+- **Skills:** `project-bootstrap` (and `project-audit` when files already exist).
+- **Example:** `/kickoff:kickoff backend-go --dry-run`
+
+### `/kickoff:bootstrap`
+Alias of `/kickoff:kickoff`, for example `/kickoff:bootstrap unity`.
+
+### `/kickoff:resume`
+- **When:** at the start of a session.
+- **Arguments:** none.
+- **Writes and asks:** writes nothing. Reads `NEXT.md`, `PROJECT_STATUS.md` and the root `INDEX.md`, the plan if the project has one, and the hub inbox for a program hub member.
+- **Example:** `/kickoff:resume`
+
+### `/kickoff:checkpoint`
+- **When:** in the middle of a session, before `/clear`.
+- **Arguments:** none.
+- **Writes and asks:** writes without asking: `NEXT.md`, `PROJECT_STATUS.md`, plan step statuses if there is a plan, and the project card; `REQUIREMENTS.md` and `DECISIONS.md` only if something new was decided or asked. No reindex, no commit.
+- **Example:** `/kickoff:checkpoint`
+
+### `/kickoff:wrapup`
+- **When:** at the end of a thread.
+- **Arguments:** none.
+- **Writes and asks:** updates knowledge documents, `PROJECT_STATUS.md`, `DECISIONS.md`, `NEXT.md`, `REQUIREMENTS.md`, the `INDEX.md` files, the plan, the project card and, for your corrections, `CLAUDE.md`; runs `guidebook update` if a guide is enabled. It runs the commands listed under "How to verify" in `CLAUDE.md`. It also re-runs the "How to run" and "Setup" commands in `PROJECT_STATUS.md` that this thread touched or that are marked GUESSED (copied from the project's own files). It follows `.kickoff/kit/WRAPUP_PROMPT.md` from the project when that file exists, so read it in a project you did not set up. It asks before writing a program hub message or raising a budget, and commits only if you ask.
+- **Skill:** `wrap-up-thread`.
+- **Example:** `/kickoff:wrapup`
+
+### `/kickoff:doctor`
+- **When:** to check a project's health.
+- **Arguments:** `--repair` removes stale plugin install records; add `--dry-run` to only list them.
+- **Writes and asks:** in a project with the kickoff tools, it rebuilds `INDEX.md` files and lists the ones it changed (also with `--dry-run`). With `--repair` it edits `~/.claude/plugins/installed_plugins.json` after saving a backup, without a further question.
+- **Example:** `/kickoff:doctor --repair --dry-run`
+
+### `/kickoff:upgrade`
+- **When:** to bring an existing kickoff project up to the installed version.
+- **Arguments:** `--profile NAME`, `--guide local`, `--fields none|fields|plan`, `--sections yes|no`, `--clarity yes|no`, `--refresh-tools`.
+- **Writes and asks:** lists what it would do and writes only after your yes: missing files and folders, missing lines in `.gitignore` and `.gitattributes`, status sections, tracking fields, and the clarity rule in `CLAUDE.md` with `REQUIREMENTS.md` (on unless `--clarity no`). It can repoint old kit references in `CLAUDE.md` and refresh `.kickoff/kit/` copies you have not edited. `--refresh-tools` replaces the tool copies in `tools/` and saves the old ones in `.kickoff/backup/`. Then it runs the doctor.
+- **Example:** `/kickoff:upgrade --fields plan`
+
+### `/kickoff:plugins`
+- **When:** to choose which plugins and skills are on in this project.
+- **Arguments:** `list`, `on <names>`, `off <names>`, `find <term>`, `preset <profile> [--tier minimal|recommended|full]`, `choose`, `undo`.
+- **Writes and asks:** writes `.claude/settings.local.json`, keeping a backup if the file already existed. `on`, `off` and `preset` show a dry run and then apply it unless you said not to. `choose` asks, then gives you one command to run yourself. `undo` restores that backup, so it reverses only the last write. Start a new session to apply.
+- **Example:** `/kickoff:plugins preset unity --tier minimal`
+
+### `/kickoff:audit`
+- **When:** a project already has files and you want an inventory before setup.
+- **Arguments:** `<profile>` (with none, you get a numbered list).
+- **Writes and asks:** writes only in `_audit/`, ending with `_audit/SUMMARY.md` and a draft status file, then stops. Moves, renames and deletes nothing.
+- **Skill:** `project-audit`.
+- **Example:** `/kickoff:audit netsuite`
+
+### `/kickoff:status`
+- **When:** to see what is done, in progress, blocked and next.
+- **Arguments:** none.
+- **Writes and asks:** writes nothing. Reads `PROJECT_STATUS.md`, the root `INDEX.md` and the plan if there is one.
+- **Example:** `/kickoff:status`
+
+### `/kickoff:reindex`
+- **When:** after adding or changing documents, or before a commit.
+- **Arguments:** none.
+- **Writes and asks:** rebuilds the `INDEX.md` files and checks the budgets. It then fixes violations without asking first: it writes missing summaries, splits or shortens long files and creates subfolders for crowded folders. It asks before raising a budget. A subfolder with its own `.git` is left alone, and the output says so.
+- **Skill:** `index-and-budget`.
+- **Example:** `/kickoff:reindex`
+
+### `/kickoff:undo`
+- **When:** to take back what setup created.
+- **Arguments:** `--apply`; the list is still shown and confirmed first.
+- **Writes and asks:** shows a dry run and asks. After your yes it removes the recorded files that are still unchanged and folders left empty, and `.git/hooks/pre-commit` if it is identical to the hook setup installs; any other or edited hook is kept and reported. Edited files are kept. Secret files (`.env`, `.env.*`, `*.pem`, `*.key`, `secrets/`) are never read or removed. Files that existed before setup are listed, not reverted. It refuses to run when `.kickoff/before.json` or `.kickoff/manifest.json` is a symlink, junction or hard link.
+- **Example:** `/kickoff:undo`
+
+### `/kickoff:trust`
+- **When:** you want the project's own `tools/build_index.py` to run instead of the plugin's copy.
+- **Arguments:** `--revoke` removes the approval.
+- **Writes and asks:** shows the status, the file's hash and its source (for a long file, the parts that matter) and asks. Only after your yes it records the hash in `~/.claude/kickoff/trust.json`, outside the project. The Stop hook, the doctor and reindex then run that file; any edit to it removes the approval.
+- **Example:** `/kickoff:trust`
+
+### `/kickoff:card`
+- **When:** to give tools that look across projects a short summary of this one.
+- **Arguments:** `--apply` writes the card. `--schema 2` (or a `.kickoff/card_schema` file holding `2`) writes the schema 2 card instead (opt-in, see CHANGES.md).
+- **Writes and asks:** without `--apply` it shows the card and asks whether to write it. Writing creates `.kickoff/card.json` and adds that path to `.gitignore`. No card is made without a plan or a `project_status` in `PROJECT_STATUS.md`, or if a text matches its path, secret or e-mail patterns. The patterns do not catch every one, so read the card before you share it.
+- **Example:** `/kickoff:card --apply`
+
+### `/kickoff:siblings`
+- **When:** to see where your related projects stand.
+- **Arguments:** `--json`.
+- **Writes and asks:** writes nothing. Reads only the folders listed in `.kickoff/siblings.json`, for example `{"paths": ["../project-b"]}`: their card, their plan and the time of their last commit. You create that file yourself. It does not print the listed folders' paths, but it shows text from their cards, and a path written there can appear.
+- **Example:** `/kickoff:siblings`
+
+### `/kickoff:idea2spec`
+- **When:** you start from a rough idea. Needs the separate idea2spec plugin.
+- **Arguments:** `status` only shows the plugin state and your ideas; `<profile>` is the profile for the setup that follows.
+- **Writes and asks:** the check writes nothing. It asks before installing the plugin and before starting its run. A spec is READY when its verdict is GO or GO (unaudited) and the decision file also says GO, or when it is an explicit override. A last Gate B verdict of KILL (the real test failed) is not READY; an explicit override spec stays READY. From a READY spec it drafts `PROJECT_BRIEF.md` and continues like `/kickoff:kickoff`.
+- **Example:** `/kickoff:idea2spec status`
+
+### `/kickoff:profiles`
+- **When:** to pick a profile.
+- **Arguments:** none.
+- **Writes and asks:** writes nothing. Lists the built-in families, aliases and your saved profiles. It does not start a setup.
+- **Example:** `/kickoff:profiles`
+
+### `/kickoff:new-profile`
+- **When:** a finished project has a layout you want to reuse.
+- **Arguments:** `<name>` (lowercase letters, digits, hyphens), `--extends <main-profile>`.
+- **Writes and asks:** shows a draft and asks about everything it could not find. After your yes it saves `~/.claude/kickoff/profiles/<name>/profile.md` and never overwrites an existing profile.
+- **Example:** `/kickoff:new-profile data-tool --extends utility`
+
+### Skill without a command
+`trading-test-logger`: after a backtest or strategy test finishes, it writes a results file in `results/`, updates `PROJECT_STATUS.md` and reindexes (for the trading-research profile).
 
 ## Profiles and plugin sets
 Built in, as families (a main profile plus secondaries that add only what differs; a secondary says `extends: <main>` and its tools merge with the main's):
@@ -92,7 +209,7 @@ Tiers in `.kickoff/fields.json`: `none` (default), `fields` (status, deadline an
 - The release archive of the plugin leaves out the maintainer's working files (`_audit/`, `.kickoff/`, `.github/`, status and decision files): they are `export-ignore` in `.gitattributes`; `kit/` ships.
 
 ## Optional guide
-`/kickoff:kickoff` can ask "Build a plain-language guide? No / Local" and writes `.kickoff/guide.json`. If the guidebook plugin is installed (see [13](13-guidebook.md)), wrap-up refreshes the guide and doctor checks it. A guide failure never fails kickoff or wrap-up.
+`/kickoff:kickoff` can ask "Build a plain-language guide? No / Local" and writes `.kickoff/guide.json`. If the guidebook plugin is installed (see [13](13-guidebook.md)), wrap-up refreshes the guide and doctor checks it. A guide failure never fails kickoff or wrap-up. If `guidebook` is not on PATH (guidebook 0.3.1 and later has no `bin/` folder), the doctor and wrap-up use the installed plugin's `scripts/guidebook`, run with python.
 
 ## Normal flow
 1. New folder: copy `kit/PROJECT_BRIEF.template.md` to `PROJECT_BRIEF.md` and fill it in (or let `/kickoff:kickoff` interview you).
