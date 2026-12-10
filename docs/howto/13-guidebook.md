@@ -6,7 +6,7 @@ status: draft
 updated: 2026-12-09
 ---
 
-# guidebook (version 0.3.0, early)
+# guidebook (version 0.3.1, early)
 
 Reads a project and writes guides for different readers (for example a client, a new teammate or a maintainer), builds them as web pages, and refreshes them when the project changes. It writes through `.guidebook/`, `docs/guide-src/` and the output folder (`docs/guide/` by default) and is not meant to edit your own files. A link in these folders that points elsewhere inside the project is followed, and what it points to can be overwritten. Repository: https://github.com/Byterive/guidebook.
 
@@ -14,7 +14,7 @@ Reads a project and writes guides for different readers (for example a client, a
 `/plugin install guidebook@byterive-kit`. Python 3.10+ and `pip install markdown`. Claude Code is optional: without it guidebook writes deterministic pages (`--no-model`); with it, `init --model`, `serve --model` and the model steps of `pages` and `update` send text taken from your project (after the scrubbing described under "Rules it keeps") to Claude through `claude -p` and cache the answers in `<project>/.guidebook/cache`. To send nothing, add `--no-model` to `pages` and `update`, and leave `--model` off `init` and `serve`.
 
 ## Command
-`/guidebook:guide <subcommand>`, or from a clone `python bin/guidebook <subcommand> <project folder>`. The plugin command runs `bin/guidebook`, so the plugin installs in Claude Code only (not in claude.ai chat or Cowork).
+`/guidebook:guide <subcommand>`, or from a clone `python scripts/guidebook <subcommand> <project folder>`. The plugin command runs `scripts/guidebook` (the launcher is no longer in a top-level `bin/` folder, which claude.ai chat and Cowork refuse; we have not tested the plugin in either).
 | subcommand | does | result |
 |---|---|---|
 | `init` | reads the project and proposes guide versions with reasons (writes nothing); after your approval (`--yes`) writes `.guidebook/guide.json` and builds the first guide; `--dry-run` lists the files a first run would create | the proposal, then `docs/guide/index.html` |

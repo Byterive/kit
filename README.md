@@ -50,9 +50,9 @@ To add or change a skill, command, agent, hook or plugin in a kit like this one,
 - Claude Code, and Python 3 for the plugins' scripts.
 - unity-game-kit targets Windows, Unity 6 and Android.
 - Some kickoff profiles suggest optional third-party companion plugins (for example Unity's own skills or frontend-design). They are not part of kickoff, we do not endorse them, and nothing installs without your yes.
-- guidebook is early (version 0.3.0).
-- idea2spec is early (version 0.2.0). Its research agents search and fetch public web pages.
-- cachepulse is early (version 0.1.57) and uses Claude Code's early-access plugin API, which can change between releases.
+- guidebook is early (version 0.3.1).
+- idea2spec is early (version 0.2.1). Its research agents search and fetch public web pages.
+- cachepulse is early (version 0.1.58) and is a Claude Code mod (on by default from 2.1.287; no API stability promise).
 
 ## Check the kit
 

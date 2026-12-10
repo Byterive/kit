@@ -1,19 +1,19 @@
 ---
 title: How to use cachepulse
-summary: "The prompt-cache meter plugin (version 0.1.57): what it shows, the commands, where the TTL comes from, what it keeps private, and its limits."
+summary: "The prompt-cache meter plugin (version 0.1.58): what it shows, the commands, where the TTL comes from, what it keeps private, and its limits."
 keywords: [cachepulse, prompt cache, ttl, cache miss, claude code, meter]
 status: draft
 updated: 2026-12-09
 ---
 
-# cachepulse (version 0.1.57, early)
+# cachepulse (version 0.1.58, early)
 
 Shows whether Claude Code reused its prompt cache for your last request, how long the cache may last, and, after a miss, the most likely cause with the evidence behind it. Repo: https://github.com/Byterive/cachepulse (MIT).
 
-It uses Claude Code's early-access plugin API, which can change between releases without notice. A Claude Code update can break it until the plugin is updated.
+It is a Claude Code mod. Mods are on by default from Claude Code 2.1.287, but Anthropic's docs make no stability promise, so the API can change between releases without notice. Anthropic can also turn installed mods off remotely. A Claude Code update can break it until the plugin is updated.
 
 ## Install and needs
-Claude Code with the early-access plugin API. Install: `/plugin marketplace add Byterive/kit`, then `/plugin install cachepulse@byterive-kit`. It makes no network requests, starts no processes and writes no files of its own.
+Claude Code 2.1.287 or later (mods are on by default there). Install: `/plugin marketplace add Byterive/kit`, then `/plugin install cachepulse@byterive-kit`. It makes no network requests, starts no processes and writes no files of its own.
 
 ## What you get
 - **A band above the prompt:** the cache read share with a bar, the cache state and the TTL with its source, and the last request's read, wrote and new tokens. The bar's length is the read share; its colour is the time left on the cache.
@@ -52,4 +52,4 @@ It shows one TTL and its source, taking the first that has a value: your pick in
 
 ## Limits
 - The cost line is a list-price estimate, not your bill. Prices come from a table in the plugin dated 2026-11-10. Only the Sonnet 5.5 row has been checked against Anthropic's pricing page; every other model's dollar figure is labelled "price unverified". Check Anthropic's published prices for current figures. Models without a price in the table are left out.
-- It works only with what the early-access API provides. It does not claim to work with every Claude Code version or model.
+- It works only with what the mods API provides. It does not claim to work with every Claude Code version or model.

@@ -1,12 +1,12 @@
 ---
 title: How to use idea2spec
-summary: "The idea validation plugin (version 0.2.0): what a run does, the commands, the files it writes, and what it does not do."
+summary: "The idea validation plugin (version 0.2.1): what a run does, the commands, the files it writes, and what it does not do."
 keywords: [idea2spec, idea validation, spec, interview, research, kill gate]
 status: draft
 updated: 2026-12-09
 ---
 
-# idea2spec (version 0.2.0, early)
+# idea2spec (version 0.2.1, early)
 
 Helps you find out whether an idea is worth building before you build it. It asks a few questions, researches the nearest alternatives and how they earn, argues against your idea, scores it, and gives a verdict: GO, CLARIFY or KILL. It writes a spec only on GO or your recorded override. Folder and repo: `<plugins folder>\idea2spec\`, https://github.com/Byterive/idea2spec (MIT).
 

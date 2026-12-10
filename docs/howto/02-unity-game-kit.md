@@ -6,7 +6,7 @@ status: draft
 updated: 2026-12-09
 ---
 
-# unity-game-kit (version 0.3.0)
+# unity-game-kit (version 0.3.1)
 
 Sets up a Unity game the same way every time and tells you what is still missing. Scope: Windows, Unity 6, Android, local ComfyUI art. Repository: https://github.com/Byterive/unity-game-kit.
 
