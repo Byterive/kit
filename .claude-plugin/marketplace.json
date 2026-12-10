@@ -15,7 +15,7 @@
     },
     {
       "name": "unity-game-kit",
-      "description": "Set up any Unity game project for Claude Code: Android build pipeline, Editor checks, local ComfyUI art with model comparison, and a doctor that says what is missing.",
+      "description": "Set up a Unity 6 game project for Claude Code on Windows and Android: Android build and install pipeline, Editor test/play/screenshot checks, local ComfyUI art pipeline with model comparison, and a doctor that says what is missing.",
       "source": {
         "source": "github",
         "repo": "Byterive/unity-game-kit"
@@ -23,7 +23,7 @@
     },
     {
       "name": "guidebook",
-      "description": "Reads any project and writes plain-language HTML guides in several versions (layman, client, teammate, maintainer, quick-start), and keeps them current as the project changes.",
+      "description": "Reads any project and writes plain-language HTML guides in several versions (layman, client, teammate, maintainer, quick-start), and refreshes them when the project changes.",
       "source": {
         "source": "github",
         "repo": "Byterive/guidebook"
