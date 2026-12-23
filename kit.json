@@ -15,6 +15,11 @@
       "repo": "Byterive/unity-game-kit"
     },
     {
+      "name": "game-craft-2d",
+      "description": "2D game development notes for Unity that Claude loads when they fit the task: code habits, game feel, touch UI, saves, Android performance, art import and level pacing, plus optional modules for camera, audio, shaders, physics, pathfinding, procedural generation and five genres.",
+      "repo": "Byterive/game-craft-2d"
+    },
+    {
       "name": "guidebook",
       "description": "Reads any project and writes plain-language HTML guides in several versions (layman, client, teammate, maintainer, quick-start), and refreshes them when the project changes.",
       "repo": "Byterive/guidebook"

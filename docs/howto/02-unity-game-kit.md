@@ -11,7 +11,7 @@ updated: 2026-12-09
 Sets up a Unity game the same way every time and tells you what is still missing. Scope: Windows, Unity 6, Android, local ComfyUI art. Repository: https://github.com/Byterive/unity-game-kit.
 
 ## Install
-In the game's folder: `/plugin install unity-game-kit@byterive-kit`, scope **project**. It works well with kickoff (profile `unity`). You need Python 3, and for art a local ComfyUI.
+In a terminal, in the game's folder: `claude plugin install unity-game-kit@byterive-kit --scope project`. It works well with kickoff (profile `unity`). You need Python 3, and for art a local ComfyUI.
 
 ## Skills
 | skill | say | does |

@@ -3,7 +3,7 @@ title: How to install and update the Byterive plugins
 summary: Add the byterive-kit marketplace, install each plugin at the right scope (user, project, local), update, uninstall, and fix common problems.
 keywords: [install, update, marketplace, scope, uninstall]
 status: draft
-updated: 2026-11-10
+updated: 2026-12-24
 ---
 
 # Install and update
@@ -19,7 +19,8 @@ or from a terminal: `claude plugin marketplace add Byterive/kit`. The marketplac
 ```
 /plugin install <plugin>@byterive-kit
 ```
-Claude Code asks for a **scope**:
+In a terminal session, this command installs at user scope (Claude Code 2.1.339 or later). For another scope, use `claude plugin install <plugin>@byterive-kit --scope project` or `--scope local`:
+
 | scope | stored in | use for |
 |---|---|---|
 | user | `~/.claude/settings.json` | tools you want in every folder (kickoff) |
@@ -32,20 +33,30 @@ Suggested scopes:
 | kickoff | user |
 | guidebook | user, or project where you build guides |
 | unity-game-kit | project, in each Unity game |
+| game-craft-2d | project, in each Unity game that does not use unity-game-kit |
 | idea2spec | user, or project where you test ideas |
 | cachepulse | user |
 
 Fewer user-wide plugins means fewer skill descriptions loaded in every session.
 
-Install all five from a terminal:
+Install from a terminal:
 ```
 claude plugin install kickoff@byterive-kit
 claude plugin install guidebook@byterive-kit
-claude plugin install unity-game-kit@byterive-kit
 claude plugin install idea2spec@byterive-kit
 claude plugin install cachepulse@byterive-kit
 ```
 Add `--scope project` inside a project folder to install for that project only.
+
+For a Unity game, choose unity-game-kit or game-craft-2d, not both: the first already contains the second's skills. In a terminal, in the game's folder, run one of these:
+
+```
+claude plugin install unity-game-kit@byterive-kit --scope project
+```
+
+```
+claude plugin install game-craft-2d@byterive-kit --scope project
+```
 
 ## 3. Use it
 Skills are named `plugin:skill` (for example `kickoff:wrap-up-thread`). Commands appear as `/plugin:command`, for example `/kickoff:resume`.

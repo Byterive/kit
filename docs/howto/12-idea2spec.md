@@ -1,12 +1,12 @@
 ---
 title: How to use idea2spec
-summary: "The idea validation plugin (version 0.2.1): what a run does, the commands, the files it writes, and what it does not do."
+summary: "The idea validation plugin (version 0.2.2): what a run does, the commands, the files it writes, and what it does not do."
 keywords: [idea2spec, idea validation, spec, interview, research, kill gate]
 status: draft
-updated: 2026-12-09
+updated: 2026-12-24
 ---
 
-# idea2spec (version 0.2.1, early)
+# idea2spec (version 0.2.2, early)
 
 Helps you find out whether an idea is worth building before you build it. It asks a few questions, researches the nearest alternatives and how they earn, argues against your idea, scores it, and gives a verdict: GO, CLARIFY or KILL. It writes a spec only on GO or your recorded override. Folder and repo: `<plugins folder>\idea2spec\`, https://github.com/Byterive/idea2spec (MIT).
 
@@ -27,10 +27,10 @@ Start with `/idea2spec:run` and describe your idea.
 | `/idea2spec:export` | opt-in: a stories folder or an issues list, as local files |
 
 ## What you get
-Files in `idea2spec/<NNN-slug>/`, in the folder where you ran it: `interview.md`, `00-evidence.md`, `01-decision.md` (scorecard, case against, verdict, cheapest test, kill criteria) and, on GO, `spec.md`. It shows you the folder path and waits for your yes before the first file is written. A KILL is a good outcome: it saved the build time.
+Files in `idea2spec/<NNN-slug>/`, in the folder where you ran it: `interview.md`, `00-evidence.md`, `01-decision.md` (scorecard, case against, verdict, cheapest test, kill criteria) and, on GO, `spec.md`. Full mode also writes `research-notes-<facet>.md` files; `kill-memo.md` and `02-improve.md` are written only if you say yes to them. `/idea2spec:run` shows you the folder path and waits for your yes before the first file is written. `improve`, `spec` and `export` also ask before their first write. The other commands, run on their own, may write their file without this question. A KILL is a good outcome: it saved the build time.
 
 ## Rules it keeps
-- The first question is about privacy: search with generalized terms only (the default), with your exact wording, or not at all.
+- Before any web search it asks about privacy: search with generalized terms only (the default), with your exact wording, or not at all.
 - Only READ facts can lift a score.
 - A rival's price page proves only that an offer exists, not demand. Stronger demand evidence is an independent, dated sign that someone paid, or a commitment from your target audience.
 - Missing evidence alone never gives KILL: with no web search the best verdict is CLARIFY. KILL needs adverse evidence, a hard blocker or an unanswered red-team flaw.
