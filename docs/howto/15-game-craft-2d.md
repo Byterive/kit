@@ -1,12 +1,12 @@
 ---
 title: How to use game-craft-2d
-summary: "The text-only 2D game plugin for Unity (version 0.1.0): what its eight skills cover, how to turn on modules, and when to use unity-game-kit instead."
+summary: "The text-only 2D game plugin for Unity (version 0.1.1): what its eight skills cover, how to turn on modules, and when to use unity-game-kit instead."
 keywords: [game-craft-2d, unity, 2d, skills, modules]
 status: draft
 updated: 2026-12-24
 ---
 
-# game-craft-2d (version 0.1.0, early)
+# game-craft-2d (version 0.1.1, early)
 
 Notes for 2D games in Unity that Claude loads when they fit the task. The skills are Markdown only: no scripts, no hooks. Repository: https://github.com/Byterive/game-craft-2d (MIT).
 
