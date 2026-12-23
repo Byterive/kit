@@ -16,7 +16,7 @@ MIT · Works with Claude Code
 
 ## What it is
 
-We built these plugins and share them as a marketplace called `byterive-kit`. Each plugin is its own repository; this repository lists them and holds the how-to for each.
+We built these plugins and share them as a marketplace called `byterive-kit`. Each of the six has its own repository; this repository lists them, holds the how-to for each, and contains the byterive-kit pack.
 
 ## Install
 
@@ -40,6 +40,14 @@ claude plugin install unity-game-kit@byterive-kit --scope project
 claude plugin install game-craft-2d@byterive-kit --scope project
 ```
 
+To install five of them at once (all except game-craft-2d), use the byterive-kit plugin, our pack. In a terminal, in your project's folder:
+
+```
+claude plugin install byterive-kit@byterive-kit --scope project
+```
+
+The pack includes unity-game-kit, so do not install it in a project that has game-craft-2d.
+
 After a new version is released: `/plugin marketplace update byterive-kit`. More in [install and update](docs/howto/00-install-and-update.md).
 
 ## What you get
@@ -52,6 +60,7 @@ After a new version is released: `/plugin marketplace update byterive-kit`. More
 | [game-craft-2d](https://github.com/Byterive/game-craft-2d) | Gives Claude checklists for 2D games in Unity: code habits, game feel, touch UI, saves, performance, art import and pacing, with optional modules. Text only | [15](docs/howto/15-game-craft-2d.md) |
 | [idea2spec](https://github.com/Byterive/idea2spec) | Tests an idea before you build it: a short interview, web research on the nearest alternatives, a score, and a GO, CLARIFY or KILL verdict. It writes a spec only on GO | [12](docs/howto/12-idea2spec.md) |
 | [cachepulse](https://github.com/Byterive/cachepulse) | Shows whether Claude Code reused its prompt cache, how long the cache may last, and the likely cause of a miss with its evidence | [14](docs/howto/14-cachepulse.md) |
+| [byterive-kit](plugins/byterive-kit/README.md) (the pack) | Installs kickoff, guidebook, idea2spec, unity-game-kit and cachepulse together. Each also installs on its own. Claude Code only, because cachepulse is a Claude Code mod | [00](docs/howto/00-install-and-update.md) |
 
 To add or change a skill, command, agent, hook or plugin in a kit like this one, see [07](docs/howto/07-add-or-change-a-skill.md).
 

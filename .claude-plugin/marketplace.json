@@ -52,6 +52,11 @@
         "source": "github",
         "repo": "Byterive/cachepulse"
       }
+    },
+    {
+      "name": "byterive-kit",
+      "description": "Five Byterive plugins in one install: kickoff, guidebook, idea2spec, unity-game-kit and cachepulse.",
+      "source": "./plugins/byterive-kit"
     }
   ]
 }

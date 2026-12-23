@@ -1,0 +1,23 @@
+{
+  "name": "byterive-kit",
+  "version": "0.1.0",
+  "description": "Five Byterive plugins in one install: kickoff, guidebook, idea2spec, unity-game-kit and cachepulse.",
+  "author": {
+    "name": "Byterive",
+    "url": "https://byterive.com"
+  },
+  "homepage": "https://byterive.com",
+  "repository": "https://github.com/Byterive/kit",
+  "license": "MIT",
+  "keywords": [
+    "bundle",
+    "byterive"
+  ],
+  "dependencies": [
+    "kickoff",
+    "guidebook",
+    "idea2spec",
+    "unity-game-kit",
+    "cachepulse"
+  ]
+}

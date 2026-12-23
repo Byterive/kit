@@ -34,5 +34,12 @@
       "description": "Prompt-cache meter and miss explanations for Claude Code: read share, TTL with source label, per-request timeline.",
       "repo": "Byterive/cachepulse"
     }
+  ],
+  "packs": [
+    {
+      "name": "byterive-kit",
+      "description": "Five Byterive plugins in one install: kickoff, guidebook, idea2spec, unity-game-kit and cachepulse.",
+      "path": "plugins/byterive-kit"
+    }
   ]
 }

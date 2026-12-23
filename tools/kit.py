@@ -33,6 +33,8 @@ def sources(mode):
         else:
             src = {"source": "github", "repo": p["repo"]}
         out.append({"name": p["name"], "description": p["description"], "source": src})
+    for p in cfg.get("packs", []):  # bundles that live in this repo and only depend on listed plugins
+        out.append({"name": p["name"], "description": p["description"], "source": "./" + p["path"]})
     mk = {"name": cfg["marketplace"], "description": cfg.get("description", cfg["owner"] + " plugins for Claude Code"), "owner": {"name": cfg["owner"]},
           "plugins": out}
     (ROOT / ".claude-plugin" / "marketplace.json").write_text(json.dumps(mk, indent=2) + "\n", encoding="utf-8")
@@ -79,9 +81,22 @@ def withheld_check():
     return bad
 
 
+def pack_check():
+    """Every dependency of a pack must be a plugin listed in kit.json. Returns the number of problems."""
+    listed = {p["name"] for p in cfg["plugins"]}
+    bad = 0
+    for p in cfg.get("packs", []):
+        man = json.loads((ROOT / p["path"] / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
+        missing = [d for d in man.get("dependencies", []) if d not in listed]
+        ok = not missing and man["name"] == p["name"] and man["description"] == p["description"]
+        bad += not ok
+        print(("PASS " if ok else "FAIL ") + f"pack {p['name']}" + (f": not listed: {missing}" if missing else ""))
+    return bad
+
+
 def validate():
-    bad = withheld_check()
-    for path in [local(p) for p in cfg["plugins"]] + [str(ROOT)]:
+    bad = withheld_check() + pack_check()
+    for path in [local(p) for p in cfg["plugins"]] + [str(ROOT / p["path"]) for p in cfg.get("packs", [])] + [str(ROOT)]:
         r = subprocess.run(["claude", "plugin", "validate", path], capture_output=True, text=True, encoding="utf-8", errors="replace")
         ok = "Validation passed" in (r.stdout or "")
         bad += not ok

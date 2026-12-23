@@ -36,6 +36,7 @@ Suggested scopes:
 | game-craft-2d | project, in each Unity game that does not use unity-game-kit |
 | idea2spec | user, or project where you test ideas |
 | cachepulse | user |
+| byterive-kit (the pack of five, without game-craft-2d) | project, because it brings unity-game-kit |
 
 Fewer user-wide plugins means fewer skill descriptions loaded in every session.
 
@@ -58,6 +59,14 @@ claude plugin install unity-game-kit@byterive-kit --scope project
 claude plugin install game-craft-2d@byterive-kit --scope project
 ```
 
+To install five plugins at once (kickoff, guidebook, idea2spec, unity-game-kit and cachepulse), install the pack in your project's folder:
+
+```
+claude plugin install byterive-kit@byterive-kit --scope project
+```
+
+The pack includes unity-game-kit, so do not install it in a project that has game-craft-2d.
+
 ## 3. Use it
 Skills are named `plugin:skill` (for example `kickoff:wrap-up-thread`). Commands appear as `/plugin:command`, for example `/kickoff:resume`.
 
@@ -72,6 +81,8 @@ Then start a new session (terminal: `/reload-plugins`). A plugin updates when it
 /plugin uninstall <plugin>@byterive-kit
 /plugin disable <plugin>@byterive-kit      (keeps it installed, turns it off)
 ```
+Removing the pack (`claude plugin uninstall byterive-kit@byterive-kit --scope project`) leaves its five plugins working. To also remove the plugins it brought in, run `claude plugin prune --scope project` afterwards. It keeps plugins you installed yourself, and it removes any other automatically installed plugin that nothing needs any more.
+
 Remove the marketplace: `/plugin marketplace remove byterive-kit`. Removing and re-adding a marketplace removes its plugin installs, so install them again afterwards.
 
 ## Troubleshooting
