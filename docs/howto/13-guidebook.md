@@ -3,10 +3,10 @@ title: How to use guidebook
 summary: "Plain-language guide plugin: what it reads and writes, the init, status, update and serve commands, the safety rules, and how it works with kickoff."
 keywords: [guidebook, guide, documentation, plain-language, html, kickoff]
 status: draft
-updated: 2026-12-09
+updated: 2026-12-24
 ---
 
-# guidebook (version 0.3.1, early)
+# guidebook (version 0.3.2, early)
 
 Reads a project and writes guides for different readers (for example a client, a new teammate or a maintainer), builds them as web pages, and refreshes them when the project changes. It writes through `.guidebook/`, `docs/guide-src/` and the output folder (`docs/guide/` by default) and is not meant to edit your own files. A link in these folders that points elsewhere inside the project is followed, and what it points to can be overwritten. Repository: https://github.com/Byterive/guidebook.
 
