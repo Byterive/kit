@@ -71,7 +71,7 @@ To add or change a skill, command, agent, hook or plugin in a kit like this one,
 - Some kickoff profiles suggest optional third-party companion plugins (for example Unity's own skills or frontend-design). They are not part of kickoff, we do not endorse them, and nothing installs without your yes.
 - game-craft-2d is early (version 0.2.0).
 - guidebook is early (version 0.3.2).
-- idea2spec is early (version 0.2.4). Its research agents search and fetch public web pages.
+- idea2spec is early (version 0.2.5). Its research agents search and fetch public web pages.
 - cachepulse is early (version 0.1.59) and is a Claude Code mod (on by default from 2.1.287; no API stability promise).
 
 ## Check the kit
