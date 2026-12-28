@@ -1,12 +1,12 @@
 ---
 title: How to use cachepulse
-summary: "The prompt-cache meter plugin (version 0.1.58): what it shows, the commands, where the TTL comes from, what it keeps private, and its limits."
+summary: "The prompt-cache meter plugin (version 0.1.59): what it shows, the commands, where the TTL comes from, what it keeps private, and its limits."
 keywords: [cachepulse, prompt cache, ttl, cache miss, claude code, meter]
 status: draft
-updated: 2026-12-09
+updated: 2026-12-29
 ---
 
-# cachepulse (version 0.1.58, early)
+# cachepulse (version 0.1.59, early)
 
 Shows whether Claude Code reused its prompt cache for your last request, how long the cache may last, and, after a miss, the most likely cause with the evidence behind it. Repo: https://github.com/Byterive/cachepulse (MIT).
 

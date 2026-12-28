@@ -3,10 +3,10 @@ title: How to use unity-game-kit
 summary: "Unity game plugin: install per game, what each skill does (setup, doctor, check, content-check, asset, art-compare, build-android, store-shots), the 2D skills and modules, what it writes into a project, and the session-start hook."
 keywords: [unity, game, android, comfyui, art, doctor, build, store screenshots, 2d]
 status: draft
-updated: 2026-12-09
+updated: 2026-12-29
 ---
 
-# unity-game-kit (version 0.3.1)
+# unity-game-kit (version 0.3.2)
 
 Sets up a Unity game the same way every time and tells you what is still missing. Scope: Windows, Unity 6, Android, local ComfyUI art. Repository: https://github.com/Byterive/unity-game-kit.
 

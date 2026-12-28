@@ -1,12 +1,12 @@
 ---
 title: How to use kickoff
-summary: "The project system plugin: what each command, skill, hook and agent does, the normal flow (brief, audit, kickoff, daily work, wrap-up), profiles, plugin switches, tracking tiers and upgrades."
+summary: "The project system plugin: what each command, skill, optional guard and agent does, the normal flow (brief, audit, kickoff, daily work, wrap-up), profiles, plugin switches, tracking tiers and upgrades."
 keywords: [kickoff, bootstrap, audit, wrapup, reindex, status, profiles, hooks, upgrade, card, siblings, program hubs, trust, idea2spec]
 status: confirmed
-updated: 2026-12-10
+updated: 2026-12-29
 ---
 
-# kickoff (version 1.6.1)
+# kickoff (version 1.7.0)
 
 Keeps a project readable for Claude at low token cost: every document has frontmatter (title, summary, keywords, status, updated), each folder has a generated `INDEX.md`, files have size budgets, and `PROJECT_STATUS.md` is the one-page dashboard. A new thread reads the index and status first and opens deeper files only when needed. Repository: https://github.com/Byterive/kickoff (its `GUIDE.md` is the longer guide).
 
@@ -28,7 +28,7 @@ Install: `/plugin install kickoff@byterive-kit`. Python 3 (standard library only
 | `/kickoff:profiles` | lists profiles, families, aliases and the profiles you saved in `~/.claude/kickoff/profiles/` | choosing a profile |
 | `/kickoff:new-profile` | drafts a profile from a finished project | after a project that could be reused |
 | `/kickoff:undo` | removes what bootstrap created while it is unchanged (uses `.kickoff/before.json` and `manifest.json`); it refuses the whole run, and removes nothing, if `before.json` or `manifest.json` is a link, or if the manifest holds an absolute path, a `..` path or a path through a symlink or junction, or a path inside `.git`. It also removes `.git/hooks/pre-commit` when it is identical to the hook setup installs (any other or edited hook is kept) and does not read or remove secret files (`.env`, `.env.*`, `*.pem`, `*.key`, `secrets/`) | a setup went wrong |
-| `/kickoff:trust` | shows the source and hash of a project's own `tools/build_index.py`; records the hash only after your yes (`--revoke` removes it) | before letting a project's own script run in the Stop hook |
+| `/kickoff:trust` | shows the source and hash of a project's own `tools/build_index.py`; records the hash only after your yes (`--revoke` removes it) | before letting a project's own script run in reindex and wrap-up |
 | `/kickoff:card` | writes `.kickoff/card.json` (state, phase, next steps, blockers, open questions) for tools that look across projects; no flag previews, `--apply` writes; refuses a card whose text matches its path, secret or e-mail patterns (they do not catch every one) | any time (wrap-up and checkpoint run it for you) |
 | `/kickoff:siblings` | shows the cards of the projects listed in `.kickoff/siblings.json` (at most 50): state, phase, first next step, blocker and question counts, stale or fresh; read only, does not print the listed projects' folder paths, but a path written inside a card's text can appear | to see several projects at once |
 | `/kickoff:idea2spec [status\|profile]` | checks that the separate idea2spec plugin is installed (if your kickoff config names its marketplace, shows the install command and runs it only after your yes); starts its idea-to-spec run when you ask; uses a READY spec (GO, GO (unaudited) or an explicit override) as the first draft of the kickoff brief; CLARIFY, KILL, PARK or a Gate B KILL stops there unless the spec is an override | before `/kickoff:kickoff` on a new idea |
@@ -114,7 +114,7 @@ Alias of `/kickoff:kickoff`, for example `/kickoff:bootstrap unity`.
 ### `/kickoff:trust`
 - **When:** you want the project's own `tools/build_index.py` to run instead of the plugin's copy.
 - **Arguments:** `--revoke` removes the approval.
-- **Writes and asks:** shows the status, the file's hash and its source (for a long file, the parts that matter) and asks. Only after your yes it records the hash in `~/.claude/kickoff/trust.json`, outside the project. The Stop hook, the doctor and reindex then run that file; any edit to it removes the approval.
+- **Writes and asks:** shows the status, the file's hash and its source (for a long file, the parts that matter) and asks. Only after your yes it records the hash in `~/.claude/kickoff/trust.json`, outside the project. Reindex, wrap-up and the doctor then run that file; any edit to it removes the approval.
 - **Example:** `/kickoff:trust`
 
 ### `/kickoff:card`
@@ -178,14 +178,16 @@ The card (`.kickoff/card.json`, git-ignored) is a short summary of one project; 
 ## Skills (Claude picks them from your words)
 project-bootstrap ("set up this project"), project-audit ("audit this project"), index-and-budget ("reindex", "check budgets"), wrap-up-thread ("wrap up", "hand over"), trading-test-logger (right after a backtest, trading-research profile).
 
-## Hooks (automatic)
-| event | does |
-|---|---|
-| Stop | rebuilds `INDEX.md` files when the folder has `PROJECT_STATUS.md`; never blocks |
-| PreToolUse (Bash, PowerShell) | blocks common recursive forced deletes such as `rm -rf` and `Remove-Item -Recurse -Force`; Claude must show what would be deleted and get your yes |
-| PreToolUse (Bash, PowerShell) | blocks commits and pull requests that add Claude co-author or "Generated with" lines, unless the project chose Yes at setup (`.kickoff/attribution.json`) |
+## Optional guards (nothing runs by itself)
+From 1.7.0 the plugin registers no Claude Code hooks. Three scripts in `kit/guards/` do what 1.6 ran as hooks, but only if you add them to your own Claude Code settings. The plugin's `GUIDE.md` ("Optional guards") shows how.
 
-The Stop hook (`reindex_if_project.py`) is a local Python process with a 60 s limit and its output discarded. It runs the `build_index.py` bundled with the plugin. A project's own `tools/build_index.py` runs there only after you trusted that exact file: run `/kickoff:trust` to read its source and hash; it records the hash only after your yes (stored in `~/.claude/kickoff/trust.json`, outside the project; any edit to the file untrusts it; `--revoke` removes the record). `/kickoff:doctor` warns when your script differs from the plugin's copy and is not trusted. Commands run the plugin's own tools, not the project's `tools/` copies, with two exceptions: the pre-commit hook that setup installs runs the project's copies, and a project with an older `.kickoff/kit/WRAPUP_PROMPT.md` follows that file, which can still run them. Each hook can be turned off on its own: `KICKOFF_DISABLED_HOOKS=reindex,coauthor,rmrf` (comma list in the environment or in `.claude/settings.json` env). `rmrf` blocks common recursive forced deletes (Claude must show what would be deleted and get your yes); `coauthor` blocks commits and pull requests with a Claude co-author or "Generated with" line.
+| script | event you add it to | does |
+|---|---|---|
+| `reindex_if_project.py` | Stop | rebuilds `INDEX.md` files after each turn when the folder has `PROJECT_STATUS.md` |
+| `block_rm_rf.py` | PreToolUse (Bash, PowerShell) | blocks common recursive forced deletes such as `rm -rf`; Claude must show what would be deleted and get your yes |
+| `block_claude_coauthor.py` | PreToolUse (Bash, PowerShell) | blocks commits and pull requests that add Claude co-author or "Generated with" lines, unless the project chose Yes at setup (`.kickoff/attribution.json`) |
+
+Without the Stop guard, `/kickoff:reindex` and `/kickoff:wrapup` rebuild the `INDEX.md` files. They run the `build_index.py` bundled with the plugin; a project's own `tools/build_index.py` runs only after you trusted that exact file with `/kickoff:trust` (the hash is stored in `~/.claude/kickoff/trust.json`, outside the project; any edit to the file untrusts it; `--revoke` removes the record). `/kickoff:doctor` warns when your script differs from the plugin's copy and is not trusted. Two things still run the project's own copies: the git pre-commit hook that setup installs, and an older `.kickoff/kit/WRAPUP_PROMPT.md`. `KICKOFF_DISABLED_HOOKS=reindex,coauthor,rmrf` turns off guards you added. To strip Claude lines without a guard, install `kit/tools/commit-msg.sample` as `.git/hooks/commit-msg`; `/kickoff:doctor` says which one is in place.
 
 ## Agents (call by name: "use the verifier agent to check this")
 | agent | tools | does |

@@ -1,6 +1,7 @@
 {
   "marketplace": "byterive-kit",
   "owner": "Byterive",
+  "url": "https://byterive.com",
   "description": "Byterive plugins for Claude Code",
   "mode": "github",
   "plugins": [
@@ -16,7 +17,7 @@
     },
     {
       "name": "game-craft-2d",
-      "description": "2D game development notes for Unity that Claude loads when they fit the task: code habits, game feel, touch UI, saves, Android performance, art import and level pacing, plus optional modules for camera, audio, shaders, physics, pathfinding, procedural generation and five genres.",
+      "description": "2D game development notes for Unity that Claude loads when they fit the task: code habits, game feel, touch UI, saves, Android performance, art import and level pacing, plus asset licence checks for AI models, an asset ledger, sprite and WAV checks, Steam and itch.io AI disclosure drafts, and optional modules for camera, audio, shaders, physics, pathfinding, procedural generation, local ComfyUI recipes, audio making and five genres.",
       "repo": "Byterive/game-craft-2d"
     },
     {

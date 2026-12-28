@@ -32,10 +32,10 @@ def sources(mode):
             src = {"source": "url", "url": "file:///" + Path(local(p)).as_posix()}
         else:
             src = {"source": "github", "repo": p["repo"]}
-        out.append({"name": p["name"], "description": p["description"], "source": src})
+        out.append({"name": p["name"], "description": p["description"], "homepage": cfg["url"], "source": src})
     for p in cfg.get("packs", []):  # bundles that live in this repo and only depend on listed plugins
-        out.append({"name": p["name"], "description": p["description"], "source": "./" + p["path"]})
-    mk = {"name": cfg["marketplace"], "description": cfg.get("description", cfg["owner"] + " plugins for Claude Code"), "owner": {"name": cfg["owner"]},
+        out.append({"name": p["name"], "description": p["description"], "homepage": cfg["url"], "source": "./" + p["path"]})
+    mk = {"name": cfg["marketplace"], "description": cfg.get("description", cfg["owner"] + " plugins for Claude Code"), "owner": {"name": cfg["owner"], "url": cfg["url"]},
           "plugins": out}
     (ROOT / ".claude-plugin" / "marketplace.json").write_text(json.dumps(mk, indent=2) + "\n", encoding="utf-8")
     cfg["mode"] = mode

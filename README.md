@@ -54,10 +54,10 @@ After a new version is released: `/plugin marketplace update byterive-kit`. More
 
 | plugin | what it does | how-to |
 |---|---|---|
-| [kickoff](https://github.com/Byterive/kickoff) | Starts a project in one command (a short brief interview, a per-project plugin set, status and decision files, a health check, safety hooks) and picks it up again next session | [01](docs/howto/01-kickoff.md) |
+| [kickoff](https://github.com/Byterive/kickoff) | Starts a project in one command (a short brief interview, a per-project plugin set, status and decision files, a health check, optional safety guards) and picks it up again next session | [01](docs/howto/01-kickoff.md) |
 | [guidebook](https://github.com/Byterive/guidebook) | Turns a project into plain-language HTML guides for different readers and refreshes them when the project changes | [13](docs/howto/13-guidebook.md) |
 | [unity-game-kit](https://github.com/Byterive/unity-game-kit) | Sets up a Unity game for Claude Code: Android build and install, Editor checks, local ComfyUI art, 2D game skills, and a doctor that says what is missing | [02](docs/howto/02-unity-game-kit.md) |
-| [game-craft-2d](https://github.com/Byterive/game-craft-2d) | Gives Claude checklists for 2D games in Unity: code habits, game feel, touch UI, saves, performance, art import and pacing, with optional modules. Text only | [15](docs/howto/15-game-craft-2d.md) |
+| [game-craft-2d](https://github.com/Byterive/game-craft-2d) | Gives Claude checklists for 2D games in Unity: code habits, game feel, touch UI, saves, performance, art import and pacing, with optional modules. Python scripts check asset licences, sprites and WAV files | [15](docs/howto/15-game-craft-2d.md) |
 | [idea2spec](https://github.com/Byterive/idea2spec) | Tests an idea before you build it: a short interview, web research on the nearest alternatives, a score, and a GO, CLARIFY or KILL verdict. It writes a spec only on GO | [12](docs/howto/12-idea2spec.md) |
 | [cachepulse](https://github.com/Byterive/cachepulse) | Shows whether Claude Code reused its prompt cache, how long the cache may last, and the likely cause of a miss with its evidence | [14](docs/howto/14-cachepulse.md) |
 | [byterive-kit](plugins/byterive-kit/README.md) (the pack) | Installs kickoff, guidebook, idea2spec, unity-game-kit and cachepulse together. Each also installs on its own. Claude Code only, because cachepulse is a Claude Code mod | [00](docs/howto/00-install-and-update.md) |
@@ -69,10 +69,10 @@ To add or change a skill, command, agent, hook or plugin in a kit like this one,
 - Claude Code, and Python 3 for the plugins' scripts.
 - unity-game-kit targets Windows, Unity 6 and Android.
 - Some kickoff profiles suggest optional third-party companion plugins (for example Unity's own skills or frontend-design). They are not part of kickoff, we do not endorse them, and nothing installs without your yes.
-- game-craft-2d is early (version 0.1.1).
+- game-craft-2d is early (version 0.2.0).
 - guidebook is early (version 0.3.2).
-- idea2spec is early (version 0.2.3). Its research agents search and fetch public web pages.
-- cachepulse is early (version 0.1.58) and is a Claude Code mod (on by default from 2.1.287; no API stability promise).
+- idea2spec is early (version 0.2.4). Its research agents search and fetch public web pages.
+- cachepulse is early (version 0.1.59) and is a Claude Code mod (on by default from 2.1.287; no API stability promise).
 
 ## Check the kit
 
