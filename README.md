@@ -30,7 +30,7 @@ We built these plugins and share them as a marketplace called `byterive-kit`. Ea
 /plugin install cachepulse@byterive-kit
 ```
 
-For a Unity game, choose unity-game-kit or game-craft-2d, not both: the first already contains the second's skills. In a terminal, in the game's folder, run one of these:
+For a Unity game, choose unity-game-kit or game-craft-2d, not both: the first already contains the second's 2D notes, so they would appear twice. Only game-craft-2d has the asset licence, ledger and disclosure skills. In a terminal, in the game's folder, run one of these:
 
 ```
 claude plugin install unity-game-kit@byterive-kit --scope project

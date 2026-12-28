@@ -8,7 +8,7 @@ Version 0.1.0 · early · MIT · Claude Code only
 
 The byterive-kit plugin has no skills, commands or hooks of its own. Installing it also installs these five plugins from the byterive-kit marketplace: [kickoff](https://github.com/Byterive/kickoff), [guidebook](https://github.com/Byterive/guidebook), [idea2spec](https://github.com/Byterive/idea2spec), [unity-game-kit](https://github.com/Byterive/unity-game-kit) and [cachepulse](https://github.com/Byterive/cachepulse). Each also installs on its own.
 
-It leaves out [game-craft-2d](https://github.com/Byterive/game-craft-2d), because unity-game-kit already contains the same skills.
+It leaves out [game-craft-2d](https://github.com/Byterive/game-craft-2d), because unity-game-kit already contains its 2D notes. The asset licence, ledger and disclosure skills come only with game-craft-2d.
 
 ## Install
 

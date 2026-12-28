@@ -13,7 +13,7 @@ Notes for 2D games in Unity that Claude loads when they fit the task. It also ch
 ## Install and needs
 Claude Code and a Unity project; Python 3 for the scripts (standard library only). Install: `/plugin marketplace add Byterive/kit`, then, in a terminal in the game's folder, `claude plugin install game-craft-2d@byterive-kit --scope project`.
 
-Install either this plugin or unity-game-kit, not both: unity-game-kit already contains these skills, so they would appear twice.
+Install either this plugin or unity-game-kit, not both: unity-game-kit already contains the 2D notes, so they would appear twice. It does not have the asset licence, ledger and disclosure skills or the asset-making modules.
 
 | you want | use |
 |---|---|
