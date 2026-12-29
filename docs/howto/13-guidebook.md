@@ -3,7 +3,7 @@ title: How to use guidebook
 summary: "Plain-language guide plugin: what it reads and writes, the init, status, update and serve commands, the safety rules, and how it works with kickoff."
 keywords: [guidebook, guide, documentation, plain-language, html, kickoff]
 status: draft
-updated: 2026-12-24
+updated: 2026-12-29
 ---
 
 # guidebook (version 0.3.3, early)
@@ -33,7 +33,7 @@ Besides status, decisions and reference pages, the guide gets one page each for 
 - Only the changed section's page is rewritten.
 
 ## Rules it keeps
-- Skips git-ignored files (outside a git repository, or when git cannot list the files, it reads `.gitignore` itself and misses some patterns, such as `notes/private/`) and files and folders with secret-like names (files such as `.env`, `.env.*`, `*.pem`, `*.key`, `secrets.*`; folders such as `secrets/`). Names for passwords, API keys, private keys and tokens, such as `api_keys.json`, are skipped too, except in `.md` files; the README lists every name. It scrubs the emails, tokens and absolute paths it recognises in file contents and model answers; file names, folder names, your guide settings and your own edits to pages are not scrubbed. Check the output before you share a guide.
+- Skips git-ignored files (outside a git repository, or when git cannot list the files, it reads `.gitignore` itself and misses some patterns, such as `notes/private/`) and files and folders with secret-like names (files such as `.env`, `.env.*`, `*.pem`, `*.key`, `secrets.*`; folders such as `secrets/`). Names for passwords, API keys, private keys and tokens, such as `api_keys.json`, are skipped too, except in most `.md` files; the README lists every name. It scrubs the emails, tokens and absolute paths it recognises in file contents and model answers; file names, folder names, your guide settings and your own edits to pages are not scrubbed. Check the output before you share a guide.
 - Files that resolve outside the project folder (symlinks, junctions) are never read.
 - `output` in the guide config must be a folder inside the project (not `.git`, `.guidebook` or `docs/guide-src`); version names may use only letters, digits, `.`, `_` and `-`. Anything else stops with an error.
 - The built HTML keeps only safe tags and links (http, https, mailto, relative); HTML tags outside that safe list show as text.

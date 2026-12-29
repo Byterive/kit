@@ -3,7 +3,7 @@ title: Byterive kit
 summary: "Front page of the byterive-kit marketplace: what it lists, how to install the six plugins and how to check the kit."
 keywords: [kit, marketplace, plugins, install, byterive]
 status: confirmed
-updated: 2026-12-24
+updated: 2026-12-29
 ---
 
 ![Byterive kit: Claude Code plugins, built and used by Byterive. The kit icon and the icons of the six plugins](assets/readme-banner.png)
@@ -69,7 +69,7 @@ To add or change a skill, command, agent, hook or plugin in a kit like this one,
 - Claude Code, and Python 3 for the plugins' scripts.
 - unity-game-kit targets Windows, Unity 6 and Android.
 - Some kickoff profiles suggest optional third-party companion plugins (for example Unity's own skills or frontend-design). They are not part of kickoff, we do not endorse them, and nothing installs without your yes.
-- game-craft-2d is early (version 0.2.0).
+- game-craft-2d is early (version 0.2.1).
 - guidebook is early (version 0.3.3).
 - idea2spec is early (version 0.2.5). Its research agents search and fetch public web pages.
 - cachepulse is early (version 0.1.59) and is a Claude Code mod (on by default from 2.1.287; no API stability promise).

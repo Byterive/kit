@@ -1,12 +1,12 @@
 ---
 title: How to use game-craft-2d
-summary: "The 2D game plugin for Unity (version 0.2.0): what its eleven skills and its scripts cover, how to turn on modules, and when to use unity-game-kit instead."
+summary: "The 2D game plugin for Unity (version 0.2.1): what its eleven skills and its scripts cover, how to turn on modules, and when to use unity-game-kit instead."
 keywords: [game-craft-2d, unity, 2d, skills, modules]
 status: draft
 updated: 2026-12-29
 ---
 
-# game-craft-2d (version 0.2.0, early)
+# game-craft-2d (version 0.2.1, early)
 
 Notes for 2D games in Unity that Claude loads when they fit the task. It also checks AI model licences, keeps an asset ledger, checks sprites and WAV files, and drafts store disclosures. No hooks, no server. Repository: https://github.com/Byterive/game-craft-2d (MIT).
 
@@ -33,7 +33,7 @@ Ask in plain words, for example "design the save system for this game". Claude p
 | `2d-art-pipeline` | checks before and during sprite, icon and tile import |
 | `2d-level-pacing-prototype` | difficulty pacing, quick prototypes, scope |
 | `2d-asset-licences` | which AI models allow your use, from a dated licence table; scans ComfyUI workflows |
-| `2d-asset-ledger` | logs where each asset came from in `asset-ledger.csv` and checks licences before a release |
+| `2d-asset-ledger` | logs where each asset came from in `asset-ledger.csv` and checks licences before a release; flags licence text that limits selling, such as CC BY-NC or "personal use only", and asks you to read the terms of any licence it does not know |
 | `2d-store-disclosure` | drafts the Steam and itch.io AI disclosure and `CREDITS.md`; you submit the forms |
 | `2d-pack-index` | loads the modules the game turned on |
 
