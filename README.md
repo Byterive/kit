@@ -3,7 +3,7 @@ title: Byterive kit
 summary: "Front page of the byterive-kit marketplace: what it lists, how to install the six plugins and how to check the kit."
 keywords: [kit, marketplace, plugins, install, byterive]
 status: confirmed
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 ![Byterive kit: Claude Code plugins, built and used by Byterive. The kit icon and the icons of the six plugins](assets/readme-banner.png)
@@ -55,6 +55,7 @@ After a new version is released: `/plugin marketplace update byterive-kit`. More
 | plugin | what it does | how-to |
 |---|---|---|
 | [kickoff](https://github.com/Byterive/kickoff) | Starts a project in one command (a short brief interview, a per-project plugin set, status and decision files, a health check, optional safety guards) and picks it up again next session | [01](docs/howto/01-kickoff.md) |
+| [kickoff-lite](https://github.com/Byterive/kickoff/tree/directory/kickoff-lite) | The smaller, text-only edition of kickoff, without scripts or Python. It is in Anthropic's plugin directory, not in this marketplace. Use kickoff or kickoff-lite, not both | [01](docs/howto/01-kickoff.md#the-text-only-edition-kickoff-lite) |
 | [guidebook](https://github.com/Byterive/guidebook) | Turns a project into plain-language HTML guides for different readers and refreshes them when the project changes | [13](docs/howto/13-guidebook.md) |
 | [unity-game-kit](https://github.com/Byterive/unity-game-kit) | Sets up a Unity game for Claude Code: Android build and install, Editor checks, local ComfyUI art, 2D game skills, and a doctor that says what is missing | [02](docs/howto/02-unity-game-kit.md) |
 | [game-craft-2d](https://github.com/Byterive/game-craft-2d) | Gives Claude checklists for 2D games in Unity: code habits, game feel, touch UI, saves, performance, art import and pacing, with optional modules. Python scripts check asset licences, sprites and WAV files | [15](docs/howto/15-game-craft-2d.md) |

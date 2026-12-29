@@ -1,9 +1,9 @@
 ---
 title: How to use kickoff
 summary: "The project system plugin: what each command, skill, optional guard and agent does, the normal flow (brief, audit, kickoff, daily work, wrap-up), profiles, plugin switches, tracking tiers and upgrades."
-keywords: [kickoff, pinned rules, bootstrap, audit, wrapup, reindex, status, profiles, hooks, upgrade, card, siblings, program hubs, trust, idea2spec]
+keywords: [kickoff, kickoff-lite, pinned rules, bootstrap, audit, wrapup, reindex, status, profiles, hooks, upgrade, card, siblings, program hubs, trust, idea2spec]
 status: confirmed
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 # kickoff (version 1.8.0)
@@ -11,6 +11,13 @@ updated: 2026-12-29
 Keeps a project readable for Claude at low token cost: every document has frontmatter (title, summary, keywords, status, updated), each folder has a generated `INDEX.md`, files have size budgets, and `PROJECT_STATUS.md` is the one-page dashboard. A new thread reads the index and status first and opens deeper files only when needed. Repository: https://github.com/Byterive/kickoff (its `GUIDE.md` is the longer guide).
 
 Install: `/plugin install kickoff@byterive-kit`. Python 3 (standard library only) is needed for the tools.
+
+## The text-only edition, kickoff-lite
+kickoff-lite is a smaller edition for Anthropic's plugin directory. It has no scripts and needs no Python: Claude does the work by following written steps. It has 8 commands (`kickoff`, `resume`, `checkpoint`, `wrapup`, `status`, `audit`, `reindex`, `profiles`) under `/kickoff-lite:`. It has no health check, undo, upgrade, plugin switches, plan, cards or guards.
+
+To get it, open [Plugins on claude.ai](https://claude.ai/customize/plugins) or Plugins in the Claude desktop app, find Kickoff Lite, select it, then select **Add**. It comes to Claude Code the next time you start a session signed in to the same account (in a terminal, version 2.1.273 or later). Run `/reload-plugins` in that session, or start Claude Code again, to load it. It is not in the byterive-kit marketplace. We have not tested it in Cowork or claude.ai chat.
+
+Install one edition, not both. To change to the full one, remove kickoff-lite on claude.ai (open the plugin, open its menu, select **Remove**), install kickoff, and run `/kickoff:upgrade` once in each project. Then move your rules from `PROJECT_RULES.md` to `CLAUDE.md`: the full edition does not read the first file.
 
 ## Commands
 | command | does | when |
