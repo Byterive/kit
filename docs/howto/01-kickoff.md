@@ -1,12 +1,12 @@
 ---
 title: How to use kickoff
 summary: "The project system plugin: what each command, skill, optional guard and agent does, the normal flow (brief, audit, kickoff, daily work, wrap-up), profiles, plugin switches, tracking tiers and upgrades."
-keywords: [kickoff, bootstrap, audit, wrapup, reindex, status, profiles, hooks, upgrade, card, siblings, program hubs, trust, idea2spec]
+keywords: [kickoff, pinned rules, bootstrap, audit, wrapup, reindex, status, profiles, hooks, upgrade, card, siblings, program hubs, trust, idea2spec]
 status: confirmed
 updated: 2026-12-29
 ---
 
-# kickoff (version 1.7.0)
+# kickoff (version 1.8.0)
 
 Keeps a project readable for Claude at low token cost: every document has frontmatter (title, summary, keywords, status, updated), each folder has a generated `INDEX.md`, files have size budgets, and `PROJECT_STATUS.md` is the one-page dashboard. A new thread reads the index and status first and opens deeper files only when needed. Repository: https://github.com/Byterive/kickoff (its `GUIDE.md` is the longer guide).
 
@@ -16,7 +16,7 @@ Install: `/plugin install kickoff@byterive-kit`. Python 3 (standard library only
 | command | does | when |
 |---|---|---|
 | `/kickoff:kickoff <profile or custom> [--dry-run]` | git state check, brief interview, plugin set, folders, `CLAUDE.md`, status, decisions, `NEXT.md`, `.gitignore`, hooks, health check (`/kickoff:bootstrap` is an alias) | start of a project |
-| `/kickoff:resume` | reads `NEXT.md` and `PROJECT_STATUS.md` (and the plan if there is one); says where you stopped and the next 3 steps; reports when the last save was only a checkpoint (knowledge capture, reindex and budget checks still pending) | start of a thread |
+| `/kickoff:resume` | reads `NEXT.md` and `PROJECT_STATUS.md` (and the plan if there is one); repeats your pinned rules, then says where you stopped and the next 3 steps; reports when the last save was only a checkpoint (knowledge capture, reindex and budget checks still pending) | start of a thread |
 | `/kickoff:status` | summarises `PROJECT_STATUS.md` | quick look |
 | `/kickoff:checkpoint` | light mid-session save: always `NEXT.md` (marked `saved: checkpoint`) and `PROJECT_STATUS.md`; `REQUIREMENTS.md` and `DECISIONS.md` only if something new was decided; no reindex, budget check, knowledge capture or commit; warns about uncommitted changes; ends with one line saying `/clear` then `/resume` is safe; also refreshes the project card | mid-session, before `/clear` |
 | `/kickoff:wrapup` | saves knowledge, appends decisions, writes `NEXT.md` (marked `saved: wrapup`), reindexes, runs the verify commands, lists changed files; with status sections on, also re-runs the "How to run" and "Setup" commands in `PROJECT_STATUS.md` that the thread touched or that are marked GUESSED; then refreshes the project card (a missing or refused card is reported and never stops the wrap-up) | end of a thread |
@@ -52,6 +52,7 @@ Alias of `/kickoff:kickoff`, for example `/kickoff:bootstrap unity`.
 - **When:** at the start of a session.
 - **Arguments:** none.
 - **Writes and asks:** writes nothing. Reads `NEXT.md`, `PROJECT_STATUS.md` and the root `INDEX.md`, the plan if the project has one, and the hub inbox for a program hub member.
+- **Pinned rules:** `NEXT.md` can start with a `**Pinned rules:**` section, at most 5 rules you approved. Resume repeats them; checkpoint and wrap-up are told to keep them word for word and to ask you before any change. They are reminders to Claude, not a lock.
 - **Example:** `/kickoff:resume`
 
 ### `/kickoff:checkpoint`
@@ -173,21 +174,22 @@ A program hub is a shared folder for the goals, decisions and messages of severa
 The card (`.kickoff/card.json`, git-ignored) is a short summary of one project; its format is `kit/CARD_SCHEMA.md` (schema 1, the default). Schema 2 is opt-in: it adds `since`, `owner_actions` (shown as **Waiting on you:** in `NEXT.md`), `deadlines` and six wider path and secret patterns (`kit/CARD_SCHEMA_2.md`). To use it, write `2` into `.kickoff/card_schema` or run `card.py --schema 2`; the generator reads `git log` (read only) for `since`. `/kickoff:doctor` and `/kickoff:siblings` read both schemas. Existing projects need `/kickoff:upgrade` for the new wrap-up wording. `/kickoff:siblings` reads the cards of the projects you list.
 
 ## Plugin and skill switches by hand
-`python tools/proj_toggle.py list|on|off <names>|find <term>|preset <profile> --tier <t>|pick|localize|undo` (add `--dry-run` to preview). A turned-off plugin is removed; a turned-off skill is blocked but still listed. Changes apply in a new session (terminal: `/reload-plugins`). `localize` moves older choices out of the shared `settings.json`. Not available in Cowork projects.
+`python tools/proj_toggle.py list|on|off <names>|find <term>|preset <profile> --tier <t>|pick|localize|undo` (add `--dry-run` to preview). A turned-off plugin is removed; a turned-off skill is blocked but still listed. Changes apply in a new session (terminal: `/reload-plugins`). `localize` moves older choices out of the shared `settings.json`. Not available in Cowork projects. We have not tested kickoff in Cowork or claude.ai.
 
 ## Skills (Claude picks them from your words)
 project-bootstrap ("set up this project"), project-audit ("audit this project"), index-and-budget ("reindex", "check budgets"), wrap-up-thread ("wrap up", "hand over"), trading-test-logger (right after a backtest, trading-research profile).
 
 ## Optional guards (nothing runs by itself)
-From 1.7.0 the plugin registers no Claude Code hooks. Three scripts in `kit/guards/` do what 1.6 ran as hooks, but only if you add them to your own Claude Code settings. The plugin's `GUIDE.md` ("Optional guards") shows how.
+From 1.7.0 the plugin registers no Claude Code hooks. Three scripts in `kit/guards/` do what 1.6 ran as hooks, and 1.8.0 adds a fourth. They run only if you add them to your own Claude Code settings. The plugin's `GUIDE.md` ("Optional guards") shows how.
 
 | script | event you add it to | does |
 |---|---|---|
 | `reindex_if_project.py` | Stop | rebuilds `INDEX.md` files after each turn when the folder has `PROJECT_STATUS.md` |
 | `block_rm_rf.py` | PreToolUse (Bash, PowerShell) | blocks common recursive forced deletes such as `rm -rf`; Claude must show what would be deleted and get your yes |
 | `block_claude_coauthor.py` | PreToolUse (Bash, PowerShell) | blocks commits and pull requests that add Claude co-author or "Generated with" lines, unless the project chose Yes at setup (`.kickoff/attribution.json`) |
+| `compact_handoff.py` | PreCompact, and SessionStart with matcher `compact` | in a kickoff project, tells the compaction summary what to keep, then shows Claude `NEXT.md` and the git state again; writes no files, so checkpoint is still how you save |
 
-Without the Stop guard, `/kickoff:reindex` and `/kickoff:wrapup` rebuild the `INDEX.md` files. They run the `build_index.py` bundled with the plugin; they run a project's own `tools/build_index.py` only after you trusted that exact file with `/kickoff:trust` (the hash is stored in `~/.claude/kickoff/trust.json`, outside the project; any edit to the file untrusts it; `--revoke` removes the record). `/kickoff:doctor` warns when your script differs from the plugin's copy and is not trusted. Two things still run the project's own copies: the git pre-commit hook that setup installs, and an older `.kickoff/kit/WRAPUP_PROMPT.md`. `KICKOFF_DISABLED_HOOKS=reindex,coauthor,rmrf` turns off guards you added. To strip Claude lines without a guard, install `kit/tools/commit-msg.sample` as `.git/hooks/commit-msg`; `/kickoff:doctor` checks that git hook, not a guard in your settings.
+Without the Stop guard, `/kickoff:reindex` and `/kickoff:wrapup` rebuild the `INDEX.md` files. They run the `build_index.py` bundled with the plugin; they run a project's own `tools/build_index.py` only after you trusted that exact file with `/kickoff:trust` (the hash is stored in `~/.claude/kickoff/trust.json`, outside the project; any edit to the file untrusts it; `--revoke` removes the record). `/kickoff:doctor` warns when your script differs from the plugin's copy and is not trusted. Two things still run the project's own copies: the git pre-commit hook that setup installs, and an older `.kickoff/kit/WRAPUP_PROMPT.md`. `KICKOFF_DISABLED_HOOKS=reindex,coauthor,rmrf,compact` turns off guards you added. To strip Claude lines without a guard, install `kit/tools/commit-msg.sample` as `.git/hooks/commit-msg`; `/kickoff:doctor` checks that git hook, not a guard in your settings.
 
 ## Agents (call by name: "use the verifier agent to check this")
 | agent | tools | does |
@@ -211,7 +213,7 @@ Tiers in `.kickoff/fields.json`: `none` (default), `fields` (status, deadline an
 - The release archive of the plugin leaves out the maintainer's working files (`_audit/`, `.kickoff/`, `.github/`, status and decision files): they are `export-ignore` in `.gitattributes`; `kit/` ships.
 
 ## Optional guide
-`/kickoff:kickoff` can ask "Build a plain-language guide? No / Local" and writes `.kickoff/guide.json`. If the guidebook plugin is installed (see [13](13-guidebook.md)), wrap-up refreshes the guide and doctor checks it. A guide failure never fails kickoff or wrap-up. If `guidebook` is not on PATH (guidebook 0.3.1 and later has no `bin/` folder), the doctor and wrap-up use the installed plugin's `scripts/guidebook`, run with python.
+`/kickoff:kickoff` can ask "Build a plain-language guide? No / Local" and writes `.kickoff/guide.json`. If the guidebook plugin is installed (see [13](13-guidebook.md)), wrap-up refreshes the guide and doctor checks it. A guide failure never fails kickoff or wrap-up. If `guidebook` is not on PATH (guidebook 0.3.1 and later has no `bin/` folder), the doctor, setup and wrap-up use the installed plugin's `scripts/guidebook`, run with python.
 
 ## Normal flow
 1. New folder: copy `kit/PROJECT_BRIEF.template.md` to `PROJECT_BRIEF.md` and fill it in (or let `/kickoff:kickoff` interview you).
